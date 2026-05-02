@@ -10,6 +10,8 @@ import { Media } from './collections/Media'
 import FAQs from './collections/FAQs'
 import Blogs from './collections/Blogs'
 import { Gallery } from './collections/Gallery'
+import { Terms } from './collections/Terms'
+import { Privacy } from './collections/Privacy'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -28,7 +30,7 @@ export default buildConfig({
     },
   },
   cors: ['http://localhost:3000'],
-  collections: [Users, Media, FAQs, Blogs, Gallery],
+  collections: [Users, Media, FAQs, Blogs, Gallery, Terms, Privacy],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
