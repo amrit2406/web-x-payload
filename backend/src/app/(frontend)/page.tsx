@@ -30,13 +30,8 @@ export default async function HomePage() {
     <div className="home">
       <div className="content">
         <picture>
-          <source srcSet="https://vvspltech.com/assets/logo.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://vvspltech.com/assets/logo.svg"
-            width={65}
-          />
+          <source srcSet="/assets/logo.svg" />
+          <Image alt="Payload Logo" height={65} src="/assets/logo.svg" width={65} />
         </picture>
         {!user && <h1>Welcome to your new project.</h1>}
         {user && <h1>Welcome back, {user.email}</h1>}

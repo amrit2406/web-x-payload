@@ -12,6 +12,8 @@ import Blogs from './collections/Blogs'
 import { Gallery } from './collections/Gallery'
 import { Terms } from './collections/Terms'
 import { Privacy } from './collections/Privacy'
+import { Services } from './collections/Services'
+import { Jobs } from './collections/Jobs'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,6 +21,15 @@ const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     user: Users.slug,
+    meta: {
+      titleSuffix: '- VVSPL',
+      icons: [
+        {
+          url: '/assets/logo.svg',
+          rel: 'icon',
+        },
+      ],
+    },
     components: {
       graphics: {
         Logo: '/components/Graphics#Logo',
@@ -30,7 +41,7 @@ export default buildConfig({
     },
   },
   cors: ['http://localhost:3000'],
-  collections: [Users, Media, FAQs, Blogs, Gallery, Terms, Privacy],
+  collections: [Users, Media, FAQs, Blogs, Gallery, Terms, Privacy, Services, Jobs],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

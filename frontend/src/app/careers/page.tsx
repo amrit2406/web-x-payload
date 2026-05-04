@@ -1,5 +1,3 @@
-"use client";
-import React from "react";
 import { motion } from "framer-motion";
 import {
   FiArrowRight,
@@ -11,7 +9,18 @@ import {
 } from "react-icons/fi";
 import Link from "next/link";
 
-// --- Sub-Component: Benefit Card ---
+// --- Fetch Jobs ---
+async function getJobs() {
+  const res = await fetch(
+    `http://localhost:3001/api/jobs?limit=100`,
+    { cache: "no-store" }
+  );
+
+  const data = await res.json();
+  return data.docs || [];
+}
+
+// --- Benefit Card (UNCHANGED UI) ---
 const BenefitCard = ({ icon: Icon, title, desc }: any) => (
   <div className="p-6 md:p-8 rounded-[2rem] bg-slate-50 border border-slate-100 hover:border-[#FF7E00]/30 transition-colors group">
     <div className="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-[#FF7E00] mb-6 group-hover:scale-110 transition-transform">
@@ -22,7 +31,7 @@ const BenefitCard = ({ icon: Icon, title, desc }: any) => (
   </div>
 );
 
-// --- Sub-Component: Job Row ---
+// --- Job Row (UNCHANGED UI) ---
 const JobRow = ({ title, type, location }: any) => (
   <div className="group flex flex-col md:flex-row md:items-center justify-between p-6 border-b border-slate-100 hover:bg-slate-50/50 transition-all cursor-pointer">
     <div className="mb-5 md:mb-0">
@@ -47,27 +56,29 @@ const JobRow = ({ title, type, location }: any) => (
   </div>
 );
 
-const CareerPage = () => {
+// --- PAGE ---
+export default async function CareerPage() {
+  const jobs = await getJobs();
+
+  // group by department
+  const engineeringJobs = jobs.filter((j: any) => j.department === "engineering");
+  const consultingJobs = jobs.filter((j: any) => j.department === "consulting");
+
   return (
     <div className="bg-white min-h-screen selection:bg-orange-100">
-      {/* --- Page Hero --- */}
+
+      {/* HERO (UNCHANGED) */}
       <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-slate-50 border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-slate-900 tracking-tight leading-tight">
-              Join the Squad<span className="text-[#FF7E00]">.</span>
-            </h1>
-            <p className="mt-6 text-lg md:text-xl text-slate-500 max-w-2xl mx-auto font-medium leading-relaxed px-4">
-              We don’t just fill seats; we empower engineers, creators, and
-              thinkers to build the future of digital infrastructure.
-            </p>
-          </motion.div>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-slate-900">
+            Join the Squad<span className="text-[#FF7E00]">.</span>
+          </h1>
+          <p className="mt-6 text-lg md:text-xl text-slate-500 max-w-2xl mx-auto font-medium">
+            We don’t just fill seats; we empower engineers, creators, and thinkers to build the future of digital infrastructure.
+          </p>
         </div>
       </section>
-
+      
       {/* --- SECTION 1: CULTURE & BENEFITS --- */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -106,55 +117,56 @@ const CareerPage = () => {
         </div>
       </section>
 
-      {/* --- SECTION 2: OPEN ROLES --- */}
-      <section className="py-16 md:py-24 bg-slate-50/50 border-y border-slate-100">
+
+      {/* JOBS (DYNAMIC NOW) */}
+      <section className="py-16 md:py-24 bg-slate-50/50 border-y border-slate-50/50">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <div className="mb-12 md:mb-16">
-            <div className="flex items-center gap-3 text-[#044DB6] font-black mb-4">
-              <div className="w-8 h-[2px] bg-[#044DB6]" />
-              <span className="uppercase tracking-[0.2em] md:tracking-[0.3em] text-[10px]">
-                Current Openings
-              </span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter">
-              Build with us.
-            </h2>
-          </div>
 
-          {/* Department: Engineering */}
-          <div className="mb-10 md:mb-12">
-            <h3 className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-slate-400 mb-4 md:mb-6 px-4 md:px-8">
-              Engineering
-            </h3>
-            <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
-              <JobRow title="Senior Full-Stack Engineer" type="Full-Time" location="Bhubaneswar" />
-              <JobRow title="DevOps Architect" type="Full-Time" location="Bhubaneswar" />
-              <JobRow title="UI/UX Product Designer" type="Contract" location="Bhubaneswar" />
-            </div>
-          </div>
+          <h2 className="text-3xl md:text-5xl font-black mb-12">
+            Build with us.
+          </h2>
 
-          {/* Department: Consulting */}
-          <div>
-            <h3 className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-slate-400 mb-4 md:mb-6 px-4 md:px-8">
-              Consulting & Growth
-            </h3>
-            <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
-              <JobRow title="Technical Project Manager" type="Full-Time" location="Bhubaneswar" />
-              <JobRow title="Digital Strategy Lead" type="Full-Time" location="Bhubaneswar" />
+          {/* Engineering */}
+          {engineeringJobs.length > 0 && (
+            <div className="mb-12">
+              <h3 className="text-xs font-black uppercase text-slate-400 mb-6 px-2">
+                Engineering
+              </h3>
+              <div className="bg-white rounded-2xl border border-slate-100 shadow overflow-hidden">
+                {engineeringJobs.map((job: any) => (
+                  <JobRow
+                    key={job.id}
+                    title={job.title}
+                    type={job.type}
+                    location={job.location}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="mt-12 md:mt-16 text-center">
-            <p className="text-slate-500 font-medium text-sm md:text-base">
-              Don’t see your role?{" "}
-              <span className="text-slate-900 font-black cursor-pointer hover:text-[#FF7E00] underline decoration-[#FF7E00]/30 underline-offset-4">
-                Send a speculative application
-              </span>
-            </p>
-          </div>
+          {/* Consulting */}
+          {consultingJobs.length > 0 && (
+            <div>
+              <h3 className="text-xs font-black uppercase text-slate-400 mb-6 px-2">
+                Consulting & Growth
+              </h3>
+              <div className="bg-white rounded-2xl border border-slate-100 shadow overflow-hidden">
+                {consultingJobs.map((job: any) => (
+                  <JobRow
+                    key={job.id}
+                    title={job.title}
+                    type={job.type}
+                    location={job.location}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
         </div>
       </section>
-
+      
       {/* --- FINAL CTA: PERKS & STATS --- */}
       <section className="py-20 md:py-32">
         <div className="max-w-7xl mx-auto px-6 text-center">
@@ -193,8 +205,7 @@ const CareerPage = () => {
           </div>
         </div>
       </section>
+
     </div>
   );
-};
-
-export default CareerPage;
+}
