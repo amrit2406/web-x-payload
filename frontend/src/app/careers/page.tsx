@@ -77,7 +77,7 @@ export default async function CareerPage() {
             We don’t just fill seats; we empower engineers, creators, and thinkers to build the future of digital infrastructure.
           </p>
         </div>
-      </section>
+      </section>        
       
       {/* --- SECTION 1: CULTURE & BENEFITS --- */}
       <section className="py-16 md:py-24">

@@ -33,7 +33,7 @@ export default async function HomePage() {
           <source srcSet="/assets/logo.svg" />
           <Image alt="Payload Logo" height={65} src="/assets/logo.svg" width={65} />
         </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
+        {!user && <h1>Welcome to your panel.</h1>}
         {user && <h1>Welcome back, {user.email}</h1>}
         <div className="links">
           <a
@@ -44,14 +44,14 @@ export default async function HomePage() {
           >
             Go to admin panel
           </a>
-          <a
+          {/* <a
             className="docs"
             href="https://payloadcms.com/docs"
             rel="noopener noreferrer"
             target="_blank"
           >
             Documentation
-          </a>
+          </a> */}
         </div>
       </div>
 
